@@ -1,16 +1,62 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="en">
 
 <head>
-	<link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Board</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #111;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            width: 720px;
+        }
+
+        .square {
+            width: 16px;
+            height: 16px;
+            margin: 2px;
+            background: black;
+            transition: background 1s ease
+        }
+    </style>
 </head>
 
 <body>
-	<!-- the entire body must be written by student -->
-    <script type="text/javascript" src="./script.js">
-</script>
+    <div class="container">
 
+    </div>
+    <script>
+        let container = document.querySelector(".container")
+        let colors = ["pink", "red", "yellow", "orange", "green", "blue", "purple"]
+        function getcolor() {
+            return colors[Math.floor(Math.random() * colors.length)]
+            
+        }
+        for (let i = 0; i < 800; i++) {
+            const square = document.createElement("div")
+            square.classList.add("square")
+
+            square.addEventListener("mouseover", () => {
+                const color = getcolor();
+                square.style.background = color;
+                setTimeout(() => {
+                    square.style.background = "black";
+                }, 1000)
+            })
+            container.appendChild(square);
+
+        }
+    </script>
 </body>
 
 </html>
